@@ -1,0 +1,38 @@
+id: rds_data_decoder
+label: RDS Data Decoder
+category: '[RDS]'
+file_format: 1
+
+templates:
+  imports: from gnuradio import rds
+  make: rds.data_decoder(${id}_msgq_out)
+
+parameters:
+- id: reset
+  label: Reset
+  dtype: int
+  default: 0
+  hide: part
+
+inputs:
+- label: in
+  domain: stream
+  dtype: u8
+
+outputs:
+- label: out
+  domain: message
+
+documentation: |
+  RDS data decoder.
+
+  Takes a bitstream after DBPSK demodulation where each byte
+  represents one bit (0 or 1).
+
+  The block performs:
+
+  - RDS block synchronization
+  - CRC checking
+  - group decoding
+
+  Decoded RDS groups are sent through the message output.

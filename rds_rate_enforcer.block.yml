@@ -1,0 +1,43 @@
+id: rds_rate_enforcer
+label: RDS Rate Enforcer
+category: '[RDS]'
+file_format: 1
+
+templates:
+  imports: from gnuradio import rds
+  make: rds.rate_enforcer(${sampling_rate})
+
+parameters:
+- id: sampling_rate
+  label: Sampling Rate
+  dtype: real
+  default: 256000
+
+inputs:
+- label: data
+  domain: stream
+  dtype: float
+
+- label: clock
+  domain: stream
+  dtype: float
+
+outputs:
+- label: out
+  domain: stream
+  dtype: float
+
+documentation: |
+  RDS Rate Enforcer.
+
+  This block enforces the RDS symbol rate of 1187.5 bps.
+
+  Input "data":
+  RDS bitstream with one sample per symbol.
+
+  Input "clock":
+  19 kHz pilot-derived clock sampled at the system sampling rate.
+
+  The output runs at the clock sampling rate while maintaining
+  the correct RDS data rate by advancing the next bit after
+  32 zero crossings of the clock.

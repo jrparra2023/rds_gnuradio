@@ -1,0 +1,31 @@
+id: rds_data_encoder
+label: RDS Data Source
+category: '[RDS]'
+file_format: 1
+
+templates:
+  imports: from gnuradio import rds
+  make: rds.data_encoder(${xmlfile})
+
+parameters:
+- id: xmlfile
+  label: File
+  dtype: file_open
+  default: ""
+
+inputs: []
+
+outputs:
+- label: out
+  domain: stream
+  dtype: byte
+
+documentation: |
+  RDS Data Source.
+
+  This block generates the RDS bitstream used for transmission.
+
+  It reads an XML configuration file describing the RDS data,
+  composes the information words, calculates the checkwords,
+  assembles the RDS blocks and groups, and outputs the resulting
+  RDS bitstream.

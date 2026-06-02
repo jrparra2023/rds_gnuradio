@@ -1,0 +1,44 @@
+id: rds_bpsk_demod
+label: RDS BPSK Demodulator
+category: '[RDS]'
+file_format: 1
+
+templates:
+  imports: from gnuradio import rds
+  make: rds.bpsk_demod(${sampling_rate})
+
+parameters:
+- id: sampling_rate
+  label: Sampling Rate
+  dtype: float
+  default: 256000
+
+- id: reset
+  label: Reset
+  dtype: int
+  default: 0
+  hide: part
+
+inputs:
+- label: in
+  domain: stream
+  dtype: float
+
+- label: clock
+  domain: stream
+  dtype: float
+
+outputs:
+- label: out
+  domain: stream
+  dtype: u8
+
+documentation: |
+  RDS BPSK Demodulator.
+
+  Takes the baseband RDS signal and the recovered RDS clock
+  (1187.5 Hz) as inputs.
+
+  The block synchronizes both signals, performs the BPSK
+  demodulation and outputs the RDS bitstream
+  (still differentially encoded).

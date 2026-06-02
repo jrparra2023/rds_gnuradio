@@ -1,0 +1,45 @@
+id: rds_panel
+label: RDS Panel
+category: '[RDS]'
+file_format: 1
+
+templates:
+  imports: from gnuradio import rds
+  make: rds.rdsPanel(${id}_msgq_in, ${freq}, self.GetWin())
+
+parameters:
+- id: freq
+  label: Frequency
+  dtype: real
+  default: 0
+  hide: part
+
+- id: reset
+  label: Reset
+  dtype: raw
+  default: 0
+  hide: part
+
+- id: grid_pos
+  label: Grid Position
+  dtype: grid_pos
+
+- id: notebook
+  label: Notebook
+  dtype: notebook
+
+inputs:
+- label: in
+  domain: message
+
+documentation: |
+  GUI panel that displays decoded RDS information.
+
+  It receives RDS messages from the data decoder and shows
+  the decoded information such as:
+  - Program Service name
+  - Radiotext
+  - Program Identification
+  - Group data
+
+  Changing the Reset parameter clears the displayed data.
